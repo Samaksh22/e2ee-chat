@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  relay_server:
+    build: ./server
+    ports:
+      - "8080:8080"
+    volumes:
+      - leveldb_data:/app/build/server.db 
+
+  client_alice:
+    build: ./client
+    volumes:
+      - client_alice_data:/app/build 
+    depends_on:
+      - relay_server
+    stdin_open: true 
+    tty: true        
+
+  client_bob:
+    build: ./client
+    volumes:
+      - client_bob_data:/app/build 
+    depends_on:
+      - relay_server
+    stdin_open: true
+    tty: true
+
+volumes:
+  leveldb_data:
+  client_alice_data:
+  client_bob_data:

@@ -1,0 +1,54 @@
+E2EE Chat Project Commands
+Setup and Teardown
+1. Build the project
+Compiles the C++ server and client inside Docker containers.
+
+	docker-compose build
+
+2. Start the project
+Runs the server and client containers in the background.
+
+	docker-compose up -d
+
+3. Stop and clean up the project
+Stops all containers and removes them, including the network and data volumes.
+
+	docker-compose down -v
+
+
+Interacting with the Clients
+1. Enter a client's container
+Gets a command prompt inside the specified client's container (e.g., client_alice).
+
+	docker-compose exec client_alice bash
+
+2. Start the chat client
+Runs the client application. You must provide a name for the user.
+
+	./client Alice
+
+In-App Commands
+1. Get your public key
+Displays your unique public key so you can share it with others.
+
+    mykey
+
+2. Add a new contact
+Saves another user's name and their public key so you can send them messages.
+
+    add <user_name> <public_key>
+
+3. Send a message
+Encrypts and sends a message to a saved contact.
+
+    send <user_name> <your_message_here>
+
+4. Check for new messages
+Connects to the server to download and decrypt any waiting messages.
+
+    poll
+
+5. Quit the client
+Exits the client application.
+
+    quit
